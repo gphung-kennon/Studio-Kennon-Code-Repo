@@ -1,3 +1,5 @@
 title: "Rename"
 tooltip: >
-  Simple renaming tool - screw Copy 1 Copy 2 hahah
+  Batch-renames selected views using a tokenised naming pattern (default
+  {base} strips trailing "Copy 1", "Copy 2", etc. suffixes), with a preview
+  and duplicate-name validation before applying changes.

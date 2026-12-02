@@ -3,6 +3,11 @@
 ## What It Does
 Scans the active Revit project (read-only) for all `ImportInstance` elements (Linked and Imported CAD files) and generates an interactive HTML summary table in the pyRevit output window, with optional CSV export.
 
+## How to Use
+1. Open a Revit project document and click **DWG Cleaner**.
+2. Review the summary and instance tables in the pyRevit output window; click any element link to jump to or select that CAD instance in Revit.
+3. When prompted after the scan, choose **Yes** to save a detailed CSV report (or **No** to finish).
+
 ## Reported Details
 - **Link vs. Import classification** and file format
 - **Owner view** (for view-specific imports) or model placement

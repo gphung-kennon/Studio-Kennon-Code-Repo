@@ -3,6 +3,11 @@
 ## What It Does
 Batch-renames selected views (or lets you pick from non-template, non-sheet views) using a tokenised naming pattern. By default it uses `{base}` to strip Revit's `"Copy 1"`, `"Copy 2"`, etc. suffixes.
 
+## How to Use
+1. Optionally select views in Revit, then click **Rename** (if no views are selected, a view picker opens).
+2. Enter a naming pattern using the supported tokens (default `{base}`).
+3. Review the old → new name preview and confirm to apply the rename.
+
 ## Supported Tokens
 - `{name}` — current view name
 - `{base}` — view name with trailing `Copy N` removed
