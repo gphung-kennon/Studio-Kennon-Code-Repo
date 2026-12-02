@@ -1,3 +1,5 @@
 title: "WT Filter"
 tooltip: >
-  Runs the existing WT Filter tool. Naming and functionality are unchanged; this update only standardises its icon.
+  Creates colour-coded view filters for Wall Types matching WT-E##, WT-I##,
+  and LT-## (by Type Mark) and applies hatch and fill overrides to selected
+  View Templates.

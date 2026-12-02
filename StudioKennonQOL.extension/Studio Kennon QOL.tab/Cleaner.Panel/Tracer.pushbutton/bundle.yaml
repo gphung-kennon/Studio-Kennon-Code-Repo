@@ -1,0 +1,5 @@
+title: "Tracer"
+tooltip: >
+  Converts a selected imported CAD instance into a new Detail Item family
+  (.rfa) with centred reference planes and width/height/scale parameters
+  for clean tracing or symbol creation.

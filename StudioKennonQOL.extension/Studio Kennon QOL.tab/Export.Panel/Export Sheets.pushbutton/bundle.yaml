@@ -1,0 +1,11 @@
+title:
+  en_us: |-
+    Export
+    Sheets
+tooltip:
+  en_us: |-
+    Export sheets to PDF and/or DWG in drawing-index order using a shared naming convention.
+
+    Select <All Models> in the Model list to pick sheets from the host and all linked models and export PDFs in one run.
+
+    Add a Project Information parameter named 'Naming Format' to define the default naming format for this project. Right-click the Naming Format dropdown to copy its name to the clipboard.

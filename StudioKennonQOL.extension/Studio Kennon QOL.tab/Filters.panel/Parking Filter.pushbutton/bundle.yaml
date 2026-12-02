@@ -1,0 +1,5 @@
+title: "Parking Filter"
+tooltip: >
+  Creates colour-coded view filters for Parking types by Type Mark
+  (using a colour picker or hex codes) and applies them to selected
+  View Templates.

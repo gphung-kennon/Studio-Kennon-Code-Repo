@@ -1,0 +1,5 @@
+title: "DWG Cleaner"
+tooltip: >
+  Scans the project for all Linked and Imported CAD instances (DWG/DXF/etc.),
+  reporting their view, workset, group, pinned state, and file path with
+  clickable element links and optional CSV export. Read-only audit.

@@ -1,3 +1,5 @@
 title: "Ceiling Filter"
 tooltip: >
-  Runs the existing Ceiling Filter tool. Naming and functionality are unchanged; this update only standardises its icon.
+  Creates colour-coded view filters for ceilings by Height Offset From Level
+  (with optional high-contrast colours for nearby heights) and applies them
+  to selected View Templates.

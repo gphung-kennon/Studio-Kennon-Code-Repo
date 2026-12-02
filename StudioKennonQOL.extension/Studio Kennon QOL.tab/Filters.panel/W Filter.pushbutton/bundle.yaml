@@ -1,3 +1,5 @@
 title: "W Filter"
 tooltip: >
-  Runs the existing W Filter tool. Naming and functionality are unchanged; this update only standardises its icon.
+  Creates colour-coded view filters for Wall Types whose Type Mark matches
+  W1, W2, W3, etc., and applies line, solid fill, and odd-number diagonal
+  hatch overrides to selected View Templates.

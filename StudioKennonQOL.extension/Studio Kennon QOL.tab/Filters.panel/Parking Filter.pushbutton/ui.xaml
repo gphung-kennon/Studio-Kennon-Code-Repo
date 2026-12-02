@@ -1,0 +1,116 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Parking Color Filter"
+        Width="700"
+        Height="640"
+        MinWidth="600"
+        MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="#FFF8F9FA"
+        FontFamily="Segoe UI">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Parking Type Mark Colorizer"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#FF1F2937"/>
+            <TextBlock Text="Pick a colour or enter a hex code (e.g. #3A86FF) for each Type Mark, or assign an existing Filled Region type."
+                       FontSize="12"
+                       Foreground="#FF6B7280"
+                       TextWrapping="Wrap"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Mode Selector -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#FFE5E7EB" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Mode:" FontWeight="SemiBold" Foreground="#FF374151" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                <RadioButton x:Name="rb_filled_regions" Content="Filled Regions (Active View)" IsChecked="True"
+                             VerticalAlignment="Center" Margin="0,0,18,0" Foreground="#FF1F2937"/>
+                <RadioButton x:Name="rb_view_filters" Content="View Filters (View Templates)"
+                             VerticalAlignment="Center" Foreground="#FF1F2937"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Quick actions toolbar -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,8" LastChildFill="False">
+            <Button x:Name="btn_select_all" Content="Select All" Padding="10,4" Margin="0,0,6,0"
+                    Background="White" BorderBrush="#FFD1D5DB" Foreground="#FF374151" Cursor="Hand"/>
+            <Button x:Name="btn_select_none" Content="Select None" Padding="10,4" Margin="0,0,6,0"
+                    Background="White" BorderBrush="#FFD1D5DB" Foreground="#FF374151" Cursor="Hand"/>
+            <Button x:Name="btn_select_placed" Content="Placed Only" Padding="10,4" Margin="0,0,6,0"
+                    Background="White" BorderBrush="#FFD1D5DB" Foreground="#FF374151" Cursor="Hand"/>
+            <Button x:Name="btn_auto_colors" Content="Auto Colors" Padding="10,4" DockPanel.Dock="Right"
+                    Background="White" BorderBrush="#FFD1D5DB" Foreground="#FF374151" Cursor="Hand"/>
+        </DockPanel>
+
+        <!-- Type Mark rows -->
+        <Border Grid.Row="3"
+                Background="White"
+                BorderBrush="#FFE5E7EB"
+                BorderThickness="1"
+                CornerRadius="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="8">
+                <StackPanel x:Name="rows_panel"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Options -->
+        <Grid Grid.Row="4" Margin="0,12,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                <TextBlock Text="Name prefix:" VerticalAlignment="Center"
+                           Foreground="#FF374151" FontSize="12" Margin="0,0,8,0"/>
+                <TextBox x:Name="txt_prefix" Text="Parking - " Width="130" Padding="6,4"
+                         VerticalContentAlignment="Center" BorderBrush="#FFD1D5DB"/>
+            </StackPanel>
+
+            <!-- Filled Region options -->
+            <StackPanel x:Name="panel_fr_options" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                <TextBlock Text="Transparency (%):" VerticalAlignment="Center"
+                           Foreground="#FF374151" FontSize="12" Margin="0,0,6,0"/>
+                <TextBox x:Name="txt_transparency" Text="60" Width="46" Padding="6,4"
+                         VerticalContentAlignment="Center" BorderBrush="#FFD1D5DB" Margin="0,0,14,0"/>
+                <CheckBox x:Name="chk_replace_existing" Content="Replace previous in view"
+                          VerticalAlignment="Center" Foreground="#FF374151" FontSize="12" IsChecked="True"/>
+            </StackPanel>
+
+            <!-- View Filter options -->
+            <CheckBox x:Name="chk_color_lines" Grid.Row="0" Grid.Column="1"
+                      Content="Also override line colours"
+                      VerticalAlignment="Center"
+                      Foreground="#FF374151"
+                      FontSize="12"
+                      IsChecked="False"
+                      Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- Footer buttons -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn_cancel" Content="Cancel" Width="90" Height="32" Margin="0,0,8,0"
+                    Background="White" BorderBrush="#FFD1D5DB" Foreground="#FF374151" Cursor="Hand"/>
+            <Button x:Name="btn_apply" Content="Create Filled Regions" Padding="14,0" Height="32"
+                    Background="#FF2563EB" BorderBrush="#FF2563EB" Foreground="White"
+                    FontWeight="SemiBold" Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>

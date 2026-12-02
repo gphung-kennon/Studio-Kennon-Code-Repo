@@ -1,0 +1,5 @@
+title: "Survey Alignment"
+tooltip: >
+  Aligns project shared coordinates either by acquiring coordinates from a
+  linked DWG or by specifying Easting, Northing, Elevation (m), and rotation
+  at a picked control point.

@@ -28,6 +28,12 @@ from pyrevit import revit, DB, forms, script
 output = script.get_output()
 doc = revit.doc
 
+if doc is None or doc.IsFamilyDocument or doc.IsReadOnly:
+    forms.alert(
+        "Please run this tool in an open, writable project document.",
+        exitscript=True,
+    )
+
 PATTERN = re.compile(r'^W(\d+)$', re.IGNORECASE)
 
 BLACK = DB.Color(0, 0, 0)
@@ -339,7 +345,7 @@ mark_param_id = DB.ElementId(
 
 
 existing_filters = {
-    f.Name: f
+    f.Name.lower(): f
     for f in (
         DB.FilteredElementCollector(doc)
         .OfClass(DB.ParameterFilterElement)
@@ -367,9 +373,9 @@ try:
 
         filter_name = mark
 
-        if filter_name in existing_filters:
+        if filter_name.lower() in existing_filters:
 
-            pfe = existing_filters[filter_name]
+            pfe = existing_filters[filter_name.lower()]
 
             existing_filter_names.append(
                 mark
@@ -383,8 +389,7 @@ try:
                     DB.ParameterFilterRuleFactory
                     .CreateEqualsRule(
                         mark_param_id,
-                        mark,
-                        True
+                        mark
                     )
                 )
 
@@ -400,6 +405,8 @@ try:
                         element_filter
                     )
                 )
+
+                existing_filters[filter_name.lower()] = pfe
 
                 created_filter_names.append(
                     mark

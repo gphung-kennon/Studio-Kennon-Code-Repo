@@ -15,6 +15,12 @@ from pyrevit import revit, DB, forms, script
 output = script.get_output()
 doc = revit.doc
 
+if doc is None or doc.IsFamilyDocument or doc.IsReadOnly:
+    forms.alert(
+        "Please run this tool in an open, writable project document.",
+        exitscript=True,
+    )
+
 # ---------------------------------------------------------------------------
 # 1. Find wall types whose Type Mark matches our naming convention
 # ---------------------------------------------------------------------------
@@ -42,12 +48,13 @@ if not matches:
         exitscript=True
     )
 
-# de-duplicate by type mark (keep first) and sort for consistent color order
+# de-duplicate by type mark case-insensitively (keep first) and sort
 seen = {}
 for mark, wt in matches:
-    if mark not in seen:
-        seen[mark] = wt
-marks = sorted(seen.keys())
+    key = mark.upper()
+    if key not in seen:
+        seen[key] = (mark, wt)
+marks = [seen[k][0] for k in sorted(seen.keys())]
 
 # ---------------------------------------------------------------------------
 # 2. Generate distinct, well-spaced colors (evenly spread hues)
@@ -186,7 +193,7 @@ wall_cat_ids.Add(DB.ElementId(DB.BuiltInCategory.OST_Walls))
 mark_param_id = DB.ElementId(DB.BuiltInParameter.ALL_MODEL_TYPE_MARK)
 
 existing_filters = {
-    f.Name: f for f in DB.FilteredElementCollector(doc)
+    f.Name.lower(): f for f in DB.FilteredElementCollector(doc)
     .OfClass(DB.ParameterFilterElement)
 }
 
@@ -198,16 +205,17 @@ t.Start()
 try:
     for mark in marks:
         filter_name = mark
-        if filter_name in existing_filters:
-            pfe = existing_filters[filter_name]
+        if filter_name.lower() in existing_filters:
+            pfe = existing_filters[filter_name.lower()]
         else:
             rule = DB.ParameterFilterRuleFactory.CreateEqualsRule(
-                mark_param_id, mark, True
+                mark_param_id, mark
             )
             elem_filter = DB.ElementParameterFilter(rule)
             pfe = DB.ParameterFilterElement.Create(
                 doc, filter_name, wall_cat_ids, elem_filter
             )
+            existing_filters[filter_name.lower()] = pfe
         created_filters.append((mark, pfe))
     t.Commit()
 except Exception as ex:
