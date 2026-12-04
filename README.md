@@ -3,7 +3,7 @@
 This repository contains Studio Kennon's Revit pyRevit extension and a
 ComfyUI workflow.
 
-> **Status: in BETA.** Several tools change project data, view templates,
+> **Status: in BETA. PERPEPTUALLY** Several tools change project data, view templates,
 > shared coordinates, or export files. Test them on a copy of a project first.
 
 ## Contents
